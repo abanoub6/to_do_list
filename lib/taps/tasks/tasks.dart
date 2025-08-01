@@ -1,8 +1,49 @@
+import 'package:abanoub/taps/tasks/task_item.dart';
 import 'package:flutter/material.dart';
+import 'package:easy_date_timeline/easy_date_timeline.dart';
 
-class Tasks extends StatelessWidget {
+class Tasks extends StatefulWidget {
+  @override
+  State<Tasks> createState() => _TasksState();
+}
+
+class _TasksState extends State<Tasks> {
+  DateTime selectedDate = DateTime.now();
+
   @override
   Widget build(BuildContext context) {
-    return Container(color: Colors.blue);
+    return SafeArea(
+      child: Column(
+        children: [
+          Theme(
+            data: Theme.of(context).copyWith(
+              colorScheme: ColorScheme.fromSeed(
+                seedColor: Theme.of(context).primaryColor,
+              ),
+            ),
+            child: EasyDateTimeLinePicker(
+              focusedDate: selectedDate,
+              firstDate: DateTime.now().subtract(Duration(days: 30)),
+              lastDate: DateTime.now().add(Duration(days: 30)),
+              onDateChange: (date) {
+                setState(() {
+                  selectedDate = date;
+                });
+              },
+              selectionMode: SelectionMode.autoCenter(),
+              locale: Locale('en'),
+              headerOptions: HeaderOptions(headerType: HeaderType.none),
+            ),
+          ),
+          Expanded(
+            child: ListView.builder(
+              padding: EdgeInsets.only(top: 50),
+              itemCount: 20,
+              itemBuilder: (context, index) => TaskItem(),
+            ),
+          ),
+        ],
+      ),
+    );
   }
 }

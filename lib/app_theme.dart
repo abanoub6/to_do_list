@@ -8,8 +8,22 @@ class AppTheme {
   static Color backGroundDark = Color(0xff060E1E);
   static Color white = Color(0xffFFFFFF);
   static Color grey = Color(0xffC8C9CB);
+  static Color black = Color(0xff000000);
 
   static ThemeData lightTheme = ThemeData(
+    textTheme: TextTheme(
+      titleMedium: TextStyle(
+        fontSize: 18,
+        color: primary,
+        fontWeight: FontWeight.bold,
+      ),
+      titleSmall: TextStyle(
+        fontSize: 14,
+        color: black,
+        fontWeight: FontWeight.w400,
+      ),
+    ),
+
     floatingActionButtonTheme: FloatingActionButtonThemeData(
       backgroundColor: primary,
       foregroundColor: white,

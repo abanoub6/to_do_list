@@ -1,5 +1,6 @@
 import 'package:abanoub/taps/settings/settings.dart';
 import 'package:abanoub/taps/tasks/tasks.dart';
+import 'package:abanoub/task_buttom_sheet.dart';
 import 'package:flutter/material.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -20,7 +21,14 @@ class _HomeScreenState extends State<HomeScreen> {
       floatingActionButtonLocation:
           FloatingActionButtonLocation.miniCenterDocked,
       floatingActionButton: FloatingActionButton(
-        onPressed: () {},
+        onPressed: () {
+          showModalBottomSheet(
+            context: context,
+            builder: (context) {
+              return TaskButtomSheet();
+            },
+          );
+        },
         child: Icon(Icons.add),
       ),
       body: taps[currentIndex],
