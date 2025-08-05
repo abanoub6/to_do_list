@@ -1,8 +1,11 @@
+import 'package:abanoub/models/task_model.dart';
 import 'package:flutter/material.dart';
 
 import '../../app_theme.dart';
 
 class TaskItem extends StatelessWidget {
+  TaskModel taskModel;
+  TaskItem({required this.taskModel});
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -26,11 +29,11 @@ class TaskItem extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Text(
-                "play Basketball",
+                taskModel.taskTitle,
                 style: Theme.of(context).textTheme.titleMedium,
               ),
               Text(
-                "this is a task description",
+                taskModel.taskDescription,
                 style: Theme.of(context).textTheme.titleSmall,
               ),
             ],

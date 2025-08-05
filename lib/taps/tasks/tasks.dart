@@ -1,3 +1,4 @@
+import 'package:abanoub/models/task_model.dart';
 import 'package:abanoub/taps/tasks/task_item.dart';
 import 'package:flutter/material.dart';
 import 'package:easy_date_timeline/easy_date_timeline.dart';
@@ -9,6 +10,14 @@ class Tasks extends StatefulWidget {
 
 class _TasksState extends State<Tasks> {
   DateTime selectedDate = DateTime.now();
+  List<TaskModel> tasks = List.generate(
+    20,
+    (index) => TaskModel(
+      taskTitle: 'task$index',
+      taskDescription: "description $index",
+      dateTime: DateTime.now(),
+    ),
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -39,7 +48,8 @@ class _TasksState extends State<Tasks> {
             child: ListView.builder(
               padding: EdgeInsets.only(top: 50),
               itemCount: 20,
-              itemBuilder: (context, index) => TaskItem(),
+              itemBuilder:
+                  (context, index) => TaskItem(taskModel: tasks[index + 1]),
             ),
           ),
         ],
