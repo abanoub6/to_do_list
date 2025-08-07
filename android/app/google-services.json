@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "418008565932",
+    "project_id": "to-do-app-a4cfd",
+    "storage_bucket": "to-do-app-a4cfd.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:418008565932:android:68cb4ececc116a8069f709",
+        "android_client_info": {
+          "package_name": "com.example.abanoub"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD-YBatW_MbAGzZ9o49Pt62ZeV_sx9PXdo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
