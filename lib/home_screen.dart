@@ -38,7 +38,7 @@ class _HomeScreenState extends State<HomeScreen> {
             EdgeInsets
                 .zero, //  In Material 3 the padding will default to `EdgeInsets.symmetric(vertical: 12.0, horizontal: 16.0)`
         shape: CircularNotchedRectangle(),
-        notchMargin: 8,
+        notchMargin: 10,
         child: BottomNavigationBar(
           backgroundColor: Colors.transparent,
           elevation: 0,

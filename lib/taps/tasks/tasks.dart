@@ -1,26 +1,15 @@
-import 'package:abanoub/models/task_model.dart';
 import 'package:abanoub/taps/tasks/task_item.dart';
+import 'package:abanoub/tasks_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:easy_date_timeline/easy_date_timeline.dart';
+import 'package:provider/provider.dart';
 
-class Tasks extends StatefulWidget {
-  @override
-  State<Tasks> createState() => _TasksState();
-}
-
-class _TasksState extends State<Tasks> {
-  DateTime selectedDate = DateTime.now();
-  List<TaskModel> tasks = List.generate(
-    20,
-    (index) => TaskModel(
-      taskTitle: 'task$index',
-      taskDescription: "description $index",
-      dateTime: DateTime.now(),
-    ),
-  );
+class Tasks extends StatelessWidget {
+  Tasks({super.key});
 
   @override
   Widget build(BuildContext context) {
+    TasksProvider tasksProvider = Provider.of<TasksProvider>(context);
     return SafeArea(
       child: Column(
         children: [
@@ -31,13 +20,13 @@ class _TasksState extends State<Tasks> {
               ),
             ),
             child: EasyDateTimeLinePicker(
-              focusedDate: selectedDate,
+              focusedDate: tasksProvider.selectedDate,
               firstDate: DateTime.now().subtract(Duration(days: 30)),
               lastDate: DateTime.now().add(Duration(days: 30)),
-              onDateChange: (date) {
-                setState(() {
-                  selectedDate = date;
-                });
+              onDateChange: (selDate) {
+                tasksProvider.changeSelectedDate(selDate);
+                // after you chang the date call the tasks
+                tasksProvider.loadTasks();
               },
               selectionMode: SelectionMode.autoCenter(),
               locale: Locale('en'),
@@ -45,12 +34,16 @@ class _TasksState extends State<Tasks> {
             ),
           ),
           Expanded(
-            child: ListView.builder(
-              padding: EdgeInsets.only(top: 50),
-              itemCount: 20,
-              itemBuilder:
-                  (context, index) => TaskItem(taskModel: tasks[index + 1]),
-            ),
+            child:
+                tasksProvider.isLoading
+                    ? Center(child: CircularProgressIndicator())
+                    : ListView.builder(
+                      padding: EdgeInsets.only(top: 50),
+                      itemCount: tasksProvider.tasks.length,
+                      itemBuilder:
+                          (context, index) =>
+                              TaskItem(taskModel: tasksProvider.tasks[index]),
+                    ),
           ),
         ],
       ),

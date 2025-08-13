@@ -1,7 +1,12 @@
 import 'package:abanoub/app_theme.dart';
+import 'package:abanoub/firebase_functions.dart';
+import 'package:abanoub/models/task_model.dart';
 import 'package:abanoub/widgets/default_text_field.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+
+import '../../tasks_provider.dart';
 
 class TaskButtomSheet extends StatefulWidget {
   @override
@@ -11,10 +16,13 @@ class TaskButtomSheet extends StatefulWidget {
 class _TaskButtomSheetState extends State<TaskButtomSheet> {
   TextEditingController titleController = TextEditingController();
   TextEditingController descriptionController = TextEditingController();
-  DateTime? selectedDate = DateTime.now();
+  DateTime selectedDate = DateTime.now();
   GlobalKey<FormState> formKey = GlobalKey<FormState>();
+
   @override
   Widget build(BuildContext context) {
+    TasksProvider tasksProvider = Provider.of<TasksProvider>(context);
+
     return Container(
       height: MediaQuery.of(context).size.height * 0.5,
       child: Padding(
@@ -61,7 +69,7 @@ class _TaskButtomSheetState extends State<TaskButtomSheet> {
               ),
               InkWell(
                 child: Text(
-                  "${selectedDate?.day}/${selectedDate?.month}/${selectedDate?.year}",
+                  "${selectedDate.day}/${selectedDate.month}/${selectedDate.year}",
                   style: Theme.of(
                     context,
                   ).textTheme.titleMedium?.copyWith(color: AppTheme.black),
@@ -88,7 +96,17 @@ class _TaskButtomSheetState extends State<TaskButtomSheet> {
                 ),
                 onPressed: () {
                   if (formKey.currentState!.validate()) {
-                    print("task is added ");
+                    addTask(
+                      TaskModel(
+                        taskTitle: titleController.text,
+                        taskDescription: descriptionController.text,
+                        dateTime: selectedDate,
+                      ),
+                    );
+                    titleController.clear();
+                    descriptionController.clear();
+
+                    Navigator.pop(context);
                   }
                 },
                 child: Text(
@@ -103,5 +121,26 @@ class _TaskButtomSheetState extends State<TaskButtomSheet> {
         ),
       ),
     );
+  }
+
+  void addTask(TaskModel task) {
+    FireBaseFunctions.addTaskToFirebase(
+          TaskModel(
+            taskTitle: task.taskTitle,
+            taskDescription: task.taskDescription,
+            dateTime: task.dateTime,
+          ),
+          // لو حبيت تحط مهلة زمنية، تستخدم .timeout()
+        )
+        .timeout(
+          Duration(microseconds: 400),
+          onTimeout: () {
+            Provider.of<TasksProvider>(context, listen: false).loadTasks();
+            print("added successfully ");
+          },
+        )
+        .catchError((_) {
+          print("something went wrong ");
+        });
   }
 }
