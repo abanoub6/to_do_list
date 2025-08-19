@@ -21,6 +21,7 @@ class TaskModel {
         taskDescription: json["taskDescription"],
         dateTime: (json["dateTime"] as Timestamp).toDate(),
         isDone: json["isDone"],
+        id: json["id"],
       );
 
   Map<String, dynamic> toJson() => {
@@ -28,5 +29,6 @@ class TaskModel {
     "taskDescription": taskDescription,
     "dateTime": Timestamp.fromDate(dateTime),
     "isDone": isDone,
+    "id": id,
   };
 }

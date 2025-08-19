@@ -5,7 +5,7 @@ import 'package:abanoub/widgets/default_text_field.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-
+import 'package:fluttertoast/fluttertoast.dart';
 import '../../tasks_provider.dart';
 
 class TaskButtomSheet extends StatefulWidget {
@@ -43,7 +43,7 @@ class _TaskButtomSheetState extends State<TaskButtomSheet> {
                 // the value is the string which  the user is typing
                 validator: (value) {
                   if (value == null || value.trim().isEmpty) {
-                    return "please enter task description";
+                    return "please enter task title";
                   } else {
                     return null;
                   }
@@ -98,8 +98,8 @@ class _TaskButtomSheetState extends State<TaskButtomSheet> {
                   if (formKey.currentState!.validate()) {
                     addTask(
                       TaskModel(
-                        taskTitle: titleController.text,
-                        taskDescription: descriptionController.text,
+                        taskTitle: titleController.text.trim(),
+                        taskDescription: descriptionController.text.trim(),
                         dateTime: selectedDate,
                       ),
                     );
@@ -125,22 +125,36 @@ class _TaskButtomSheetState extends State<TaskButtomSheet> {
 
   void addTask(TaskModel task) {
     FireBaseFunctions.addTaskToFirebase(
-          TaskModel(
-            taskTitle: task.taskTitle,
-            taskDescription: task.taskDescription,
-            dateTime: task.dateTime,
-          ),
+          task,
           // لو حبيت تحط مهلة زمنية، تستخدم .timeout()
         )
         .timeout(
-          Duration(microseconds: 400),
+          Duration(microseconds: 500),
+          // لو اخد اقل من الوقت
           onTimeout: () {
             Provider.of<TasksProvider>(context, listen: false).loadTasks();
-            print("added successfully ");
+            Fluttertoast.showToast(
+              msg: "task added successfully ",
+              toastLength: Toast.LENGTH_SHORT,
+              gravity: ToastGravity.CENTER,
+              timeInSecForIosWeb: 5,
+              backgroundColor: Colors.green,
+              textColor: Colors.white,
+              fontSize: 16.0,
+            );
           },
         )
+        // لو اخد اكتر من الوقت
         .catchError((_) {
-          print("something went wrong ");
+          Fluttertoast.showToast(
+            msg: "something went wrong",
+            toastLength: Toast.LENGTH_LONG,
+            gravity: ToastGravity.CENTER,
+            timeInSecForIosWeb: 5,
+            backgroundColor: Colors.red,
+            textColor: Colors.white,
+            fontSize: 16.0,
+          );
         });
   }
 }
