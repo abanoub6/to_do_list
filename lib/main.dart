@@ -1,4 +1,6 @@
 import 'package:abanoub/app_theme.dart';
+import 'package:abanoub/auth/login_page.dart';
+import 'package:abanoub/auth/register.dart';
 import 'package:abanoub/home_screen.dart';
 import 'package:abanoub/tasks_provider.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
@@ -29,8 +31,12 @@ class ToDoList extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      routes: {HomeScreen.routeName: (context) => HomeScreen()},
-      initialRoute: HomeScreen.routeName,
+      routes: {
+        HomeScreen.routeName: (context) => HomeScreen(),
+        LoginPage.routeName: (context) => LoginPage(),
+        Register.routeName: (context) => Register(),
+      },
+      initialRoute: Register.routeName,
       theme: AppTheme.lightTheme,
       darkTheme: AppTheme.darkTheme,
       themeMode: ThemeMode.light,

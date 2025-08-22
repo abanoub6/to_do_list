@@ -18,11 +18,10 @@ class TaskItem extends StatelessWidget {
     return Container(
       margin: EdgeInsets.symmetric(vertical: 10, horizontal: 33),
       child: Slidable(
-        key: const ValueKey(0),
+        key: ValueKey(taskModel.id),
         startActionPane: ActionPane(
           motion: const ScrollMotion(),
           children: [
-            // A SlidableAction can have an icon and/or a label.
             SlidableAction(
               autoClose: true,
               borderRadius: BorderRadius.circular(15),

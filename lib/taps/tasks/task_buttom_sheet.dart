@@ -1,6 +1,7 @@
 import 'package:abanoub/app_theme.dart';
 import 'package:abanoub/firebase_functions.dart';
 import 'package:abanoub/models/task_model.dart';
+import 'package:abanoub/widgets/custtom_elevated_buttton.dart';
 import 'package:abanoub/widgets/default_text_field.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -53,7 +54,6 @@ class _TaskButtomSheetState extends State<TaskButtomSheet> {
               DefaultTextField(
                 hintText: "enter task description ",
                 controller: descriptionController,
-                maxLines: 3,
                 validator: (value) {
                   if (value == null || value.trim().isEmpty) {
                     return "please enter task description";
@@ -89,33 +89,7 @@ class _TaskButtomSheetState extends State<TaskButtomSheet> {
                 },
               ),
               SizedBox(height: MediaQuery.of(context).size.height * 0.1),
-              ElevatedButton(
-                style: ElevatedButton.styleFrom(
-                  fixedSize: Size(MediaQuery.of(context).size.width * 0.6, 52),
-                  backgroundColor: Theme.of(context).primaryColor,
-                ),
-                onPressed: () {
-                  if (formKey.currentState!.validate()) {
-                    addTask(
-                      TaskModel(
-                        taskTitle: titleController.text.trim(),
-                        taskDescription: descriptionController.text.trim(),
-                        dateTime: selectedDate,
-                      ),
-                    );
-                    titleController.clear();
-                    descriptionController.clear();
-
-                    Navigator.pop(context);
-                  }
-                },
-                child: Text(
-                  "submit",
-                  style: Theme.of(
-                    context,
-                  ).textTheme.titleMedium?.copyWith(color: AppTheme.white),
-                ),
-              ),
+              CusttomElevatedButtton(label: "submit", onPressed: onPressed),
             ],
           ),
         ),
@@ -156,5 +130,21 @@ class _TaskButtomSheetState extends State<TaskButtomSheet> {
             fontSize: 16.0,
           );
         });
+  }
+
+  void onPressed() {
+    if (formKey.currentState!.validate()) {
+      addTask(
+        TaskModel(
+          taskTitle: titleController.text.trim(),
+          taskDescription: descriptionController.text.trim(),
+          dateTime: selectedDate,
+        ),
+      );
+      titleController.clear();
+      descriptionController.clear();
+
+      Navigator.pop(context);
+    }
   }
 }

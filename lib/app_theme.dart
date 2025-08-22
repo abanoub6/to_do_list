@@ -11,6 +11,10 @@ class AppTheme {
   static Color black = Color(0xff000000);
 
   static ThemeData lightTheme = ThemeData(
+    appBarTheme: AppBarTheme(
+      backgroundColor: Colors.transparent,
+      foregroundColor: primary,
+    ),
     textTheme: TextTheme(
       titleMedium: TextStyle(
         fontSize: 18,
