@@ -3,14 +3,14 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 class TaskModel {
   String id;
   String taskTitle;
-  String taskDescription;
+  String? taskDescription;
   DateTime dateTime;
   bool isDone;
 
   TaskModel({
     this.id = "",
     required this.taskTitle,
-    required this.taskDescription,
+    this.taskDescription = " ",
     required this.dateTime,
     this.isDone = false,
   });

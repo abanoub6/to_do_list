@@ -10,11 +10,18 @@ class AppTheme {
   static Color grey = Color(0xffC8C9CB);
   static Color black = Color(0xff000000);
 
+  // ---------- Light Theme ----------
   static ThemeData lightTheme = ThemeData(
+    brightness: Brightness.light,
+    primaryColor: primary,
+    scaffoldBackgroundColor: backGroundLight,
+
     appBarTheme: AppBarTheme(
       backgroundColor: Colors.transparent,
       foregroundColor: primary,
+      elevation: 0,
     ),
+
     textTheme: TextTheme(
       titleMedium: TextStyle(
         fontSize: 18,
@@ -26,6 +33,19 @@ class AppTheme {
         color: black,
         fontWeight: FontWeight.w400,
       ),
+      bodyMedium: TextStyle(
+        fontSize: 16,
+        color: black, // النصوص اللي بيتكتب في TextField
+      ),
+    ),
+
+    inputDecorationTheme: InputDecorationTheme(
+      hintStyle: TextStyle(color: grey), // hint text
+      border: OutlineInputBorder(),
+      enabledBorder: OutlineInputBorder(borderSide: BorderSide(color: grey)),
+      focusedBorder: OutlineInputBorder(
+        borderSide: BorderSide(color: primary, width: 2),
+      ),
     ),
 
     floatingActionButtonTheme: FloatingActionButtonThemeData(
@@ -33,18 +53,68 @@ class AppTheme {
       foregroundColor: white,
       shape: CircleBorder(side: BorderSide(color: Colors.white, width: 4)),
     ),
+
     bottomNavigationBarTheme: BottomNavigationBarThemeData(
       type: BottomNavigationBarType.fixed,
       selectedItemColor: primary,
       unselectedItemColor: grey,
       showSelectedLabels: false,
       showUnselectedLabels: false,
+      backgroundColor: white,
     ),
-    primaryColor: primary,
-    scaffoldBackgroundColor: backGroundLight,
   );
+
+  // ---------- Dark Theme ----------
   static ThemeData darkTheme = ThemeData(
+    brightness: Brightness.dark,
     primaryColor: primary,
     scaffoldBackgroundColor: backGroundDark,
+
+    appBarTheme: AppBarTheme(
+      backgroundColor: Colors.transparent,
+      foregroundColor: white,
+      elevation: 0,
+    ),
+
+    textTheme: TextTheme(
+      titleMedium: TextStyle(
+        fontSize: 18,
+        color: primary,
+        fontWeight: FontWeight.bold,
+      ),
+      titleSmall: TextStyle(
+        fontSize: 14,
+        color: white,
+        fontWeight: FontWeight.w400,
+      ),
+      bodyMedium: TextStyle(
+        fontSize: 16,
+        color: white, // النصوص اللي بيتكتب في TextField
+      ),
+    ),
+
+    inputDecorationTheme: InputDecorationTheme(
+      hintStyle: TextStyle(color: Colors.white70), // hint text أبيض فاتح
+      border: OutlineInputBorder(),
+      enabledBorder: OutlineInputBorder(borderSide: BorderSide(color: grey)),
+      focusedBorder: OutlineInputBorder(
+        borderSide: BorderSide(color: primary, width: 2),
+      ),
+    ),
+
+    floatingActionButtonTheme: FloatingActionButtonThemeData(
+      backgroundColor: primary,
+      foregroundColor: white,
+      shape: CircleBorder(side: BorderSide(color: Colors.black, width: 4)),
+    ),
+
+    bottomNavigationBarTheme: BottomNavigationBarThemeData(
+      type: BottomNavigationBarType.fixed,
+      selectedItemColor: primary,
+      unselectedItemColor: grey,
+      showSelectedLabels: false,
+      showUnselectedLabels: false,
+      backgroundColor: backGroundDark,
+    ),
   );
 }

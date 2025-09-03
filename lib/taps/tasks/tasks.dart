@@ -1,18 +1,24 @@
 import 'package:abanoub/app_theme.dart';
+import 'package:abanoub/localization%20_provider.dart';
+import 'package:abanoub/user_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:easy_date_timeline/easy_date_timeline.dart';
 import 'package:provider/provider.dart';
 import 'package:abanoub/taps/tasks/task_item.dart';
 import 'package:abanoub/tasks_provider.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class Tasks extends StatelessWidget {
-  Tasks({super.key});
+  const Tasks({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final localization = AppLocalizations.of(context)!;
+    final userId = Provider.of<UserProvider>(
+      context,
+    ).preferences.getString("userId");
     TasksProvider tasksProvider = Provider.of<TasksProvider>(context);
     var screenSize = MediaQuery.of(context).size;
-
     return Column(
       children: [
         Stack(
@@ -23,9 +29,9 @@ class Tasks extends StatelessWidget {
               color: Theme.of(context).primaryColor,
             ),
             Padding(
-              padding: const EdgeInsets.only(left: 20, top: 50),
+              padding: const EdgeInsetsDirectional.only(start: 20, top: 50),
               child: Text(
-                "To Do List",
+                localization.todolist,
                 style: Theme.of(context).textTheme.titleMedium!.copyWith(
                   color: AppTheme.white,
                   fontSize: 30,
@@ -65,10 +71,14 @@ class Tasks extends StatelessWidget {
                   lastDate: DateTime.now().add(Duration(days: 30)),
                   onDateChange: (selDate) {
                     tasksProvider.changeSelectedDate(selDate);
-                    tasksProvider.loadTasks();
+                    tasksProvider.loadTasks(userId!);
                   },
                   selectionMode: SelectionMode.autoCenter(),
-                  locale: const Locale('en'),
+                  locale: Locale(
+                    Provider.of<LocalizationProvider>(context).isArabic
+                        ? "ar"
+                        : "en",
+                  ),
                   headerOptions: const HeaderOptions(
                     headerType: HeaderType.none,
                   ),

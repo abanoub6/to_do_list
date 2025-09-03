@@ -1,5 +1,3 @@
-import 'dart:ffi';
-
 import 'package:flutter/material.dart';
 
 import 'firebase_functions.dart';
@@ -8,11 +6,11 @@ import 'models/task_model.dart';
 class TasksProvider with ChangeNotifier {
   List<TaskModel> tasks = [];
   DateTime selectedDate = DateTime.now();
-  late bool isLoading;
-  Future<void> loadTasks() async {
+  late bool isLoading = false;
+  Future<void> loadTasks(String userId) async {
     isLoading = true;
     List<TaskModel> allTasksBeforeFiltering =
-        await FireBaseFunctions.getAllTasksFromFirebase();
+        await FireBaseFunctions.getAllTasksFromFirebase(userId);
     tasks =
         allTasksBeforeFiltering
             .where(

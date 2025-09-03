@@ -3,13 +3,16 @@ import 'package:abanoub/firebase_functions.dart';
 import 'package:abanoub/models/task_model.dart';
 import 'package:abanoub/widgets/custtom_elevated_buttton.dart';
 import 'package:abanoub/widgets/default_text_field.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import '../../tasks_provider.dart';
+import '../../user_provider.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class TaskButtomSheet extends StatefulWidget {
+  const TaskButtomSheet({super.key});
+
   @override
   State<TaskButtomSheet> createState() => _TaskButtomSheetState();
 }
@@ -21,76 +24,87 @@ class _TaskButtomSheetState extends State<TaskButtomSheet> {
   GlobalKey<FormState> formKey = GlobalKey<FormState>();
 
   @override
-  Widget build(BuildContext context) {
-    TasksProvider tasksProvider = Provider.of<TasksProvider>(context);
+  void dispose() {
+    // TODO: implement dispose
+    super.dispose();
+    titleController.dispose();
+    descriptionController.dispose();
+  }
 
-    return Container(
-      height: MediaQuery.of(context).size.height * 0.5,
-      child: Padding(
-        padding: const EdgeInsets.all(8.0),
-        child: Form(
-          key: formKey,
-          child: Column(
-            children: [
-              Text(
-                "add new task",
-                style: Theme.of(
-                  context,
-                ).textTheme.titleMedium?.copyWith(color: AppTheme.black),
-              ),
-              DefaultTextField(
-                hintText: "enter task title",
-                controller: titleController,
-                // the value is the string which  the user is typing
-                validator: (value) {
-                  if (value == null || value.trim().isEmpty) {
-                    return "please enter task title";
-                  } else {
-                    return null;
-                  }
-                },
-              ),
-              SizedBox(height: 40),
-              DefaultTextField(
-                hintText: "enter task description ",
-                controller: descriptionController,
-                validator: (value) {
-                  if (value == null || value.trim().isEmpty) {
-                    return "please enter task description";
-                  } else {
-                    return null;
-                  }
-                },
-              ),
-              SizedBox(height: 40),
-              Text(
-                "Selected date",
-                style: Theme.of(context).textTheme.titleSmall,
-              ),
-              InkWell(
-                child: Text(
-                  "${selectedDate.day}/${selectedDate.month}/${selectedDate.year}",
-                  style: Theme.of(
-                    context,
-                  ).textTheme.titleMedium?.copyWith(color: AppTheme.black),
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
+    final localization = AppLocalizations.of(context)!;
+    return Padding(
+      padding: EdgeInsets.only(
+        /// ViewInsets.bottom بتجيب بشكل ديماميك طول ال كيبورد سواء مفتوحه او مقفوله
+        bottom: MediaQuery.of(context).viewInsets.bottom,
+      ),
+      child: SizedBox(
+        height: MediaQuery.of(context).size.height * 0.5,
+        child: Padding(
+          padding: const EdgeInsets.all(8.0),
+          child: Form(
+            key: formKey,
+            child: Column(
+              children: [
+                Text(
+                  localization.add_new_task,
+                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                    color: isDark ? Colors.white : Colors.black,
+                  ),
                 ),
-                onTap: () async {
-                  DateTime? date = (await showDatePicker(
-                    context: context,
-                    initialDate: selectedDate,
-                    // التاريخ اللي هيفتح عليه
-                    firstDate: DateTime.now(),
-                    lastDate: DateTime.now().add(Duration(days: 30)),
-                    initialEntryMode: DatePickerEntryMode.calendarOnly,
-                  ));
-                  setState(() {
-                    if (date != null) selectedDate = date;
-                  });
-                },
-              ),
-              SizedBox(height: MediaQuery.of(context).size.height * 0.1),
-              CusttomElevatedButtton(label: "submit", onPressed: onPressed),
-            ],
+                DefaultTextField(
+                  hintText: localization.enter_task_title,
+                  controller: titleController,
+                  // the value is the string which  the user is typing
+                  validator: (value) {
+                    if (value == null || value.trim().isEmpty) {
+                      return localization.field_required;
+                    } else {
+                      return null;
+                    }
+                  },
+                ),
+                SizedBox(height: 40),
+                DefaultTextField(
+                  hintText: localization.enter_task_description,
+                  controller: descriptionController,
+                ),
+                SizedBox(height: 40),
+                Text(
+                  localization.selected_date,
+                  style: Theme.of(context).textTheme.titleSmall,
+                ),
+                InkWell(
+                  child: Text(
+                    "${selectedDate.day}/${selectedDate.month}/${selectedDate.year}",
+                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                      color: isDark ? Colors.white : Colors.black,
+                    ),
+                  ),
+                  onTap: () async {
+                    DateTime? date = (await showDatePicker(
+                      context: context,
+                      initialDate: selectedDate,
+                      // التاريخ اللي هيفتح عليه
+                      firstDate: DateTime.now(),
+                      lastDate: DateTime.now().add(Duration(days: 30)),
+                      initialEntryMode: DatePickerEntryMode.calendarOnly,
+                    ));
+                    setState(() {
+                      if (date != null) selectedDate = date;
+                    });
+                  },
+                ),
+                SizedBox(height: MediaQuery.of(context).size.height * 0.1),
+                CusttomElevatedButtton(
+                  label: localization.add,
+                  onPressed: onPressed,
+                ),
+              ],
+            ),
           ),
         ),
       ),
@@ -98,30 +112,26 @@ class _TaskButtomSheetState extends State<TaskButtomSheet> {
   }
 
   void addTask(TaskModel task) {
-    FireBaseFunctions.addTaskToFirebase(
-          task,
-          // لو حبيت تحط مهلة زمنية، تستخدم .timeout()
-        )
-        .timeout(
-          Duration(microseconds: 500),
-          // لو اخد اقل من الوقت
-          onTimeout: () {
-            Provider.of<TasksProvider>(context, listen: false).loadTasks();
-            Fluttertoast.showToast(
-              msg: "task added successfully ",
-              toastLength: Toast.LENGTH_SHORT,
-              gravity: ToastGravity.CENTER,
-              timeInSecForIosWeb: 5,
-              backgroundColor: Colors.green,
-              textColor: Colors.white,
-              fontSize: 16.0,
-            );
-          },
-        )
-        // لو اخد اكتر من الوقت
+    final userId = Provider.of<UserProvider>(
+      context,
+      listen: false,
+    ).preferences.getString("userId");
+    FireBaseFunctions.addTaskToFirebase(task, userId!)
+        .then((value) {
+          Provider.of<TasksProvider>(context, listen: false).loadTasks(userId);
+          Fluttertoast.showToast(
+            msg: AppLocalizations.of(context)!.taskaddedsuccessfully,
+            toastLength: Toast.LENGTH_SHORT,
+            gravity: ToastGravity.CENTER,
+            timeInSecForIosWeb: 5,
+            backgroundColor: Colors.green,
+            textColor: Colors.white,
+            fontSize: 16.0,
+          );
+        })
         .catchError((_) {
           Fluttertoast.showToast(
-            msg: "something went wrong",
+            msg: AppLocalizations.of(context)!.somethingwentwrong,
             toastLength: Toast.LENGTH_LONG,
             gravity: ToastGravity.CENTER,
             timeInSecForIosWeb: 5,
@@ -141,8 +151,6 @@ class _TaskButtomSheetState extends State<TaskButtomSheet> {
           dateTime: selectedDate,
         ),
       );
-      titleController.clear();
-      descriptionController.clear();
 
       Navigator.pop(context);
     }

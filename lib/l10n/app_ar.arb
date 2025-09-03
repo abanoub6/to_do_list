@@ -1,0 +1,33 @@
+{
+  "settings": "الإعدادات",
+  "tasks": "المهام",
+  "add_new_task": "إضافة مهمة جديدة",
+  "enter_task_title": "أدخل عنوان المهمة",
+  "enter_task_description": "أدخل وصف المهمة",
+  "selected_date": "التاريخ المختار",
+  "submit": "إرسال",
+  "email": "البريد الإلكتروني",
+  "password": "كلمة المرور",
+  "dont_have_account": "ليس لديك حساب؟",
+  "name": "الاسم",
+  "sign_in": "تسجيل الدخول",
+  "register": "تسجيل",
+  "already_have_account": "لديك حساب بالفعل؟",
+  "welcomeback": "مرحبًا بعودتك",
+  "field_required": "هذا الحقل لا يمكن أن يكون فارغًا",
+  "somethingwentwrong": "حدث خطأ ما",
+  "todolist": "قائمة المهام",
+  "add": "إضافة",
+  "taskaddedsuccessfully": "تمت إضافة المهمة بنجاح",
+  "delete": "حذف",
+  "dark_mode": "الوضع الليلي",
+  "logout": "تسجيل الخروج",
+  "save_changes": "حفظ التعديلات",
+  "task_details": "تفاصيل المهمه",
+  "unsaved_changes": "تعديلات غير محفوظه",
+  "do_you_want_to_discard_changes": "هل ترغب في تجاهل التعديلات؟",
+  "discard": "تجاهل",
+  "cancel":"الغاء"
+
+
+}
