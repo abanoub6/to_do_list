@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 
 class AppTheme {
-  static Color primary = Color(0xff5D9CEC);
-  static Color green = Color(0xff61E757);
-  static Color red = Color(0xffEC4B4B);
-  static Color backGroundLight = Color(0xffDFECDB);
-  static Color backGroundDark = Color(0xff060E1E);
-  static Color white = Color(0xffFFFFFF);
-  static Color grey = Color(0xffC8C9CB);
-  static Color black = Color(0xff000000);
+  static Color primary = const Color(0xff5D9CEC);
+  static Color green = const Color(0xff61E757);
+  static Color red = const Color(0xffEC4B4B);
+  static Color backGroundLight = const Color(0xffDFECDB);
+  static Color backGroundDark = const Color(0xff060E1E);
+  static Color white = const Color(0xffFFFFFF);
+  static Color grey = const Color(0xffC8C9CB);
+  static Color black = const Color(0xff000000);
 
   // ---------- Light Theme ----------
   static ThemeData lightTheme = ThemeData(

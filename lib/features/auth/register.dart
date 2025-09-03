@@ -1,11 +1,12 @@
-import 'package:abanoub/firebase_functions.dart';
-import 'package:abanoub/user_provider.dart';
+import 'package:abanoub/Data/providers/user_provider.dart';
 import 'package:abanoub/widgets/default_text_field.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:provider/provider.dart';
-import '../home_screen.dart';
-import '../widgets/custtom_elevated_buttton.dart';
+
+import '../../core/firebase_functions.dart';
+import '../../home_screen.dart';
+import '../../widgets/custtom_elevated_buttton.dart';
 import 'login_page.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
@@ -62,7 +63,7 @@ class _RegisterPageState extends State<Register> {
                     if (value == null || value.trim().isEmpty) {
                       return localizations.field_required;
                     } else if (value.trim().length < 3) {
-                      return localizations.name + " must be at least 3 chars";
+                      return localizations.too_short_name;
                     } else {
                       return null;
                     }
@@ -83,7 +84,7 @@ class _RegisterPageState extends State<Register> {
                     String pattern = r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$';
                     RegExp regex = RegExp(pattern);
                     if (!regex.hasMatch(value.trim())) {
-                      return localizations.email + " not valid";
+                      return localizations.invalid_mail;
                     }
                     return null;
                   },
@@ -100,7 +101,7 @@ class _RegisterPageState extends State<Register> {
                     if (value == null || value.trim().isEmpty) {
                       return localizations.field_required;
                     } else if (value.length < 6) {
-                      return "${localizations.password} must be at least 6 chars";
+                      return localizations.password_too_short;
                     }
                     return null;
                   },
@@ -157,7 +158,7 @@ class _RegisterPageState extends State<Register> {
           })
           .catchError((e) {
             Fluttertoast.showToast(
-              msg: AppLocalizations.of(context)!.somethingwentwrong,
+              msg: AppLocalizations.of(context)!.incorrectEmailOrPassword,
               toastLength: Toast.LENGTH_LONG,
               gravity: ToastGravity.CENTER,
               timeInSecForIosWeb: 5,

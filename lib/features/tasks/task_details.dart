@@ -1,17 +1,19 @@
-import 'package:abanoub/models/task_model.dart';
-import 'package:abanoub/tasks_provider.dart';
-import 'package:abanoub/user_provider.dart';
+import 'package:abanoub/Data/providers/tasks_provider.dart';
+import 'package:abanoub/Data/providers/user_provider.dart';
 import 'package:abanoub/widgets/custtom_elevated_buttton.dart';
 import 'package:abanoub/widgets/default_text_field.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:provider/provider.dart';
 
-import 'app_theme.dart';
-import 'firebase_functions.dart';
+import '../../Data/models/task_model.dart';
+import '../../core/app_theme.dart';
+import '../../core/firebase_functions.dart';
 
 class TaskDetails extends StatefulWidget {
   static const String routeName = "task details";
+
+  const TaskDetails({super.key});
 
   @override
   State<TaskDetails> createState() => _TaskDetailsState();
@@ -245,10 +247,9 @@ class _TaskDetailsState extends State<TaskDetails> {
             if (mounted) Navigator.pop(context);
           })
           .catchError((error) {
-            // هنا تقدر تعمل Toast أو SnackBar عشان تعرض الغلط
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
-                content: Text("Something went wrong: $error"),
+                content: Text(AppLocalizations.of(context)!.somethingwentwrong),
                 backgroundColor: Colors.red,
               ),
             );

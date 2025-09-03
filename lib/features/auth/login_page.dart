@@ -1,13 +1,15 @@
-import 'package:abanoub/auth/register.dart';
+import 'package:abanoub/features/auth/register.dart';
 import 'package:abanoub/home_screen.dart';
 import 'package:abanoub/widgets/custtom_elevated_buttton.dart';
 import 'package:abanoub/widgets/default_text_field.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:provider/provider.dart';
-import '../firebase_functions.dart';
-import '../user_provider.dart';
+
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+
+import '../../Data/providers/user_provider.dart';
+import '../../core/firebase_functions.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
@@ -75,7 +77,7 @@ class _LoginPageState extends State<LoginPage> {
                       r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$',
                     );
                     if (!emailRegex.hasMatch(value.trim())) {
-                      return "invalid email";
+                      return localizations.invalid_mail;
                     }
                     return null;
                   },
@@ -91,7 +93,7 @@ class _LoginPageState extends State<LoginPage> {
                       return localizations.field_required;
                     }
                     if (value.length < 6) {
-                      return "password too short";
+                      return localizations.password_too_short;
                     }
                     return null;
                   },
@@ -138,7 +140,7 @@ class _LoginPageState extends State<LoginPage> {
           })
           .catchError((error) {
             Fluttertoast.showToast(
-              msg: error.toString(),
+              msg: AppLocalizations.of(context)!.incorrectEmailOrPassword,
               toastLength: Toast.LENGTH_LONG,
               gravity: ToastGravity.CENTER,
               timeInSecForIosWeb: 5,

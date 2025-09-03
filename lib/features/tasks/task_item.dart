@@ -1,14 +1,15 @@
-import 'package:abanoub/firebase_functions.dart';
-import 'package:abanoub/models/task_model.dart';
-import 'package:abanoub/task_details.dart';
+import 'package:abanoub/features/tasks/task_details.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:provider/provider.dart';
-import '../../app_theme.dart';
-import '../../tasks_provider.dart';
-import '../../user_provider.dart';
+import '../../Data/models/task_model.dart';
+import '../../Data/providers/tasks_provider.dart';
+import '../../Data/providers/user_provider.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+
+import '../../core/app_theme.dart';
+import '../../core/firebase_functions.dart';
 
 class TaskItem extends StatefulWidget {
   TaskModel taskModel;
@@ -82,7 +83,7 @@ class _TaskItemState extends State<TaskItem> {
                 widget.taskModel.taskDescription!,
                 style: Theme.of(context).textTheme.titleSmall,
               ),
-              trailing: InkWell(
+              trailing: GestureDetector(
                 onTap: () => _toggleIsDone(userId!),
                 child:
                     widget.taskModel.isDone

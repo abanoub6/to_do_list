@@ -1,15 +1,13 @@
-import 'package:abanoub/firebase_functions.dart';
-import 'package:abanoub/tasks_provider.dart';
-import 'package:abanoub/theme_provider.dart';
+import 'package:abanoub/Data/providers/tasks_provider.dart';
+import 'package:abanoub/core/theme_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:shared_preferences/shared_preferences.dart';
-
-import '../../app_theme.dart';
-import '../../auth/login_page.dart';
-import '../../localization _provider.dart';
-import '../../user_provider.dart';
+import '../../core/app_theme.dart';
+import '../../core/firebase_functions.dart';
+import '../../core/localization _provider.dart';
+import '../../Data/providers/user_provider.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import '../auth/login_page.dart';
 
 class Settings extends StatefulWidget {
   const Settings({super.key});

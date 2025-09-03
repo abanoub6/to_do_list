@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 
-import 'firebase_functions.dart';
-import 'models/task_model.dart';
+import '../../core/firebase_functions.dart';
+
+import '../models/task_model.dart';
 
 class TasksProvider with ChangeNotifier {
   List<TaskModel> tasks = [];

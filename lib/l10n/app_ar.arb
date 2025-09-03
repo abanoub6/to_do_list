@@ -27,7 +27,10 @@
   "unsaved_changes": "تعديلات غير محفوظه",
   "do_you_want_to_discard_changes": "هل ترغب في تجاهل التعديلات؟",
   "discard": "تجاهل",
-  "cancel":"الغاء"
-
+  "cancel":"الغاء",
+  "invalid_mail":"بريد غير صالح",
+  "password_too_short": "الرقم السري يجب ان يكون اكبر من 8 حروف",
+  "too_short_name": "الاسم يجب ان يكون اكبر من 3 حروف",
+  "incorrectEmailOrPassword": "البريد الإلكتروني أو كلمة المرور غير صحيحة"
 
 }

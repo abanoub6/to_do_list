@@ -1,10 +1,11 @@
-import 'package:abanoub/taps/settings/settings.dart';
-import 'package:abanoub/taps/tasks/tasks.dart';
-import 'package:abanoub/taps/tasks/task_buttom_sheet.dart';
-import 'package:abanoub/tasks_provider.dart';
-import 'package:abanoub/user_provider.dart';
+import 'package:abanoub/Data/providers/tasks_provider.dart';
+import 'package:abanoub/Data/providers/user_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+
+import 'features/settings/settings.dart';
+import 'features/tasks/task_buttom_sheet.dart';
+import 'features/tasks/tasks.dart';
 
 class HomeScreen extends StatefulWidget {
   static const String routeName = "home screen";

@@ -27,5 +27,9 @@
   "unsaved_changes": "unSaved changes",
   "do_you_want_to_discard_changes": "Do you want to discard changes?",
   "discard": "Discard",
-  "cancel":"Cancel"
+  "cancel":"Cancel",
+  "invalid_mail":"Invalid mail",
+  "password_too_short": "password must be bigger than 8 char",
+  "too_short_name": "name must be bigger than 3 char",
+  "incorrectEmailOrPassword": "Incorrect email or password"
 }

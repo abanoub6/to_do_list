@@ -1,14 +1,14 @@
-import 'package:abanoub/app_theme.dart';
-import 'package:abanoub/firebase_functions.dart';
-import 'package:abanoub/models/task_model.dart';
 import 'package:abanoub/widgets/custtom_elevated_buttton.dart';
 import 'package:abanoub/widgets/default_text_field.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:fluttertoast/fluttertoast.dart';
-import '../../tasks_provider.dart';
-import '../../user_provider.dart';
+import '../../Data/models/task_model.dart';
+import '../../Data/providers/tasks_provider.dart';
+import '../../Data/providers/user_provider.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+
+import '../../core/firebase_functions.dart';
 
 class TaskButtomSheet extends StatefulWidget {
   const TaskButtomSheet({super.key});
@@ -128,6 +128,7 @@ class _TaskButtomSheetState extends State<TaskButtomSheet> {
             textColor: Colors.white,
             fontSize: 16.0,
           );
+          Navigator.pop(context);
         })
         .catchError((_) {
           Fluttertoast.showToast(
@@ -151,8 +152,6 @@ class _TaskButtomSheetState extends State<TaskButtomSheet> {
           dateTime: selectedDate,
         ),
       );
-
-      Navigator.pop(context);
     }
   }
 }

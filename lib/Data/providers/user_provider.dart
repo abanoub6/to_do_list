@@ -1,6 +1,7 @@
-import 'package:abanoub/models/user_model.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+import '../models/user_model.dart';
 
 class UserProvider with ChangeNotifier {
   late bool isLoged;

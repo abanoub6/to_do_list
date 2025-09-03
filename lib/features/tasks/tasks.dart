@@ -1,12 +1,13 @@
-import 'package:abanoub/app_theme.dart';
-import 'package:abanoub/localization%20_provider.dart';
-import 'package:abanoub/user_provider.dart';
+import 'package:abanoub/Data/providers/user_provider.dart';
+import 'package:abanoub/features/tasks/task_item.dart';
 import 'package:flutter/material.dart';
 import 'package:easy_date_timeline/easy_date_timeline.dart';
 import 'package:provider/provider.dart';
-import 'package:abanoub/taps/tasks/task_item.dart';
-import 'package:abanoub/tasks_provider.dart';
+import 'package:abanoub/Data/providers/tasks_provider.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+
+import '../../core/app_theme.dart';
+import '../../core/localization _provider.dart';
 
 class Tasks extends StatelessWidget {
   const Tasks({super.key});

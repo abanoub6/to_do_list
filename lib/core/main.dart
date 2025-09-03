@@ -1,29 +1,22 @@
-import 'package:abanoub/app_theme.dart';
-import 'package:abanoub/auth/login_page.dart';
-import 'package:abanoub/auth/register.dart';
 import 'package:abanoub/home_screen.dart';
-import 'package:abanoub/task_details.dart';
-import 'package:abanoub/tasks_provider.dart';
-import 'package:abanoub/theme_provider.dart';
-import 'package:abanoub/user_provider.dart';
+import 'package:abanoub/features/tasks/task_details.dart';
+import 'package:abanoub/Data/providers/tasks_provider.dart';
+import 'package:abanoub/core/theme_provider.dart';
+import 'package:abanoub/Data/providers/user_provider.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-
+import '../features/auth/login_page.dart';
+import '../features/auth/register.dart';
+import 'app_theme.dart';
 import 'localization _provider.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp();
-  //  dis connect the internet from the firebase so we work locally
-  // await FirebaseFirestore.instance.disableNetwork();
-  // كده عملت unlimited للي اقدر اخزنه local
-  // FirebaseFirestore.instance.settings = Settings(
-  //   cacheSizeBytes: Settings.CACHE_SIZE_UNLIMITED,
-  // );
   final pref = await SharedPreferences.getInstance();
   runApp(
     MultiProvider(
